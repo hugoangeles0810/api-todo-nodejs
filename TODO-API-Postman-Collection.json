@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "TODO API - Node.js Express SQLite",
+    "description": "API REST completa para manejar una lista de TODOs usando Node.js, Express y SQLite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Verificar que la API esté funcionando correctamente"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All TODOs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/todos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Obtener todos los TODOs de la base de datos"
+      },
+      "response": []
+    },
+    {
+      "name": "Get TODO by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/todos/{{todo_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "{{todo_id}}"]
+        },
+        "description": "Obtener un TODO específico por su ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Create New TODO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Comprar leche\",\n  \"description\": \"Comprar leche deslactosada\",\n  \"completed\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Crear un nuevo TODO en la base de datos"
+      },
+      "response": []
+    },
+    {
+      "name": "Update TODO",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Comprar leche actualizado\",\n  \"description\": \"Comprar leche deslactosada y pan\",\n  \"completed\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos/{{todo_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "{{todo_id}}"]
+        },
+        "description": "Actualizar un TODO existente por su ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete TODO",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/todos/{{todo_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "{{todo_id}}"]
+        },
+        "description": "Eliminar un TODO de la base de datos por su ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Create TODO - Minimal Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tarea simple\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Crear un TODO con solo el título (mínimo requerido)"
+      },
+      "response": []
+    },
+    {
+      "name": "Create TODO - With Description",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Estudiar Node.js\",\n  \"description\": \"Repasar Express, middleware y SQLite\",\n  \"completed\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Crear un TODO con título, descripción y estado"
+      },
+      "response": []
+    },
+    {
+      "name": "Update TODO - Mark as Completed",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Estudiar Node.js\",\n  \"description\": \"Repasar Express, middleware y SQLite\",\n  \"completed\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos/{{todo_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "{{todo_id}}"]
+        },
+        "description": "Marcar un TODO como completado"
+      },
+      "response": []
+    },
+    {
+      "name": "Error - Invalid ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/todos/abc",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "abc"]
+        },
+        "description": "Probar manejo de error con ID inválido"
+      },
+      "response": []
+    },
+    {
+      "name": "Error - TODO Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/todos/999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos", "999"]
+        },
+        "description": "Probar manejo de error cuando el TODO no existe"
+      },
+      "response": []
+    },
+    {
+      "name": "Error - Missing Title",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Solo descripción sin título\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/todos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Probar validación cuando falta el título"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "todo_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
